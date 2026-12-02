@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOGFIX · Logbuch und Bootswartung</title>
+<meta name="description" content="LOGFIX: Bootswartung mit Erinnerungen nach Motorstunden oder Datum, Ablaufdaten, Kosten und automatischem GPS-Logbuch. Ohne Konto, offline.">
+<link rel="canonical" href="https://www.rdrp-studio.com/logfix-web/de.html">
+<link rel="alternate" hreflang="es" href="https://www.rdrp-studio.com/logfix-web/index.html"><link rel="alternate" hreflang="en" href="https://www.rdrp-studio.com/logfix-web/en.html"><link rel="alternate" hreflang="de" href="https://www.rdrp-studio.com/logfix-web/de.html"><link rel="alternate" hreflang="fr" href="https://www.rdrp-studio.com/logfix-web/fr.html"><link rel="alternate" hreflang="it" href="https://www.rdrp-studio.com/logfix-web/it.html"><link rel="alternate" hreflang="pt" href="https://www.rdrp-studio.com/logfix-web/pt.html"><link rel="alternate" hreflang="x-default" href="https://www.rdrp-studio.com/logfix-web/index.html">
+<meta property="og:title" content="LOGFIX · Logbuch und Bootswartung">
+<meta property="og:description" content="LOGFIX: Bootswartung mit Erinnerungen nach Motorstunden oder Datum, Ablaufdaten, Kosten und automatischem GPS-Logbuch. Ohne Konto, offline.">
+<meta property="og:image" content="https://www.rdrp-studio.com/logfix-web/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#03172A">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icono_32.png">
+<link rel="apple-touch-icon" href="img/icono_180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--abyss:#03172A;--navy:#06263A;--deep:#082E47;--panel:#0B3654;--line:rgba(150,210,235,.15);
+--text:#EAF4F8;--mute:#A9C3D1;--dim:#7E9DB0;--sea:#4FC8CC;--gold:#E9B949;--warn:#F0A14A;
+--fd:'Barlow Condensed','Arial Narrow',Arial,sans-serif;--fb:'Barlow',system-ui,-apple-system,'Segoe UI',sans-serif;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+body{margin:0;background:var(--abyss);color:var(--text);font-family:var(--fb);font-size:17px;line-height:1.6;-webkit-text-size-adjust:100%}
+a{color:var(--gold)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top{position:sticky;top:0;z-index:10;background:rgba(3,23,42,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-family:var(--fd);font-weight:800;letter-spacing:.08em;font-size:22px}
+.brand img{width:34px;height:34px;border-radius:9px}
+.brand b{color:var(--gold);font-weight:800}
+.top .sp{flex:1}
+.top nav a{color:var(--mute);text-decoration:none;font-weight:600;font-size:15px}
+.top nav a:hover{color:var(--text)}
+.langs{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.langs a{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.04em}
+.langs a:hover{color:var(--text);border-color:var(--sea)}
+.langs a.current{background:var(--gold);border-color:var(--gold);color:#132331}
+footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--dim);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+footer a{color:var(--mute)}
+
+.top .langs{display:none}
+@media(min-width:760px){.top .langs{display:flex}}
+.hero{position:relative;overflow:hidden;background:radial-gradient(1200px 520px at 75% -10%,#0E4B6B 0%,rgba(14,75,107,0) 60%),linear-gradient(180deg,var(--navy),var(--abyss))}
+.hero svg.iso{position:absolute;inset:0;width:100%;height:100%;opacity:.22;pointer-events:none}
+.hero .wrap{position:relative;padding-top:56px;padding-bottom:40px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-family:var(--fd);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sea);font-size:15px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--sea)}
+h1{font-family:var(--fd);font-weight:800;font-size:clamp(44px,8vw,86px);line-height:.95;margin:14px 0 16px;letter-spacing:-.005em;text-wrap:balance}
+.lead{font-size:clamp(18px,2.3vw,22px);color:var(--mute);max-width:640px;margin:0 0 26px;text-wrap:pretty}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:38px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:13px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:16px}
+.btn.play{background:var(--gold);color:#10202D}
+.btn.play:hover{background:#F3C960}
+.btn.store{background:#000;color:#fff;border:1px solid rgba(255,255,255,.3);cursor:default}
+.btn.store img{width:22px;height:22px;border-radius:5px}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}
+.btn.ghost:hover{border-color:var(--sea)}
+.btn svg{width:18px;height:18px}
+.heroimg{border-radius:20px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(0,0,0,.8),0 0 0 6px rgba(79,200,204,.05)}
+.heroimg img{width:100%;height:auto;aspect-ratio:1024/500}
+section{padding:72px 0}
+h2{font-family:var(--fd);font-weight:800;font-size:clamp(32px,5vw,48px);line-height:1;margin:0 0 30px;text-wrap:balance}
+.intro{padding:72px 0 8px}
+.intro h2{margin:0}
+.feat{padding:56px 0;border-bottom:1px solid var(--line)}
+.feat:nth-of-type(even){background:linear-gradient(180deg,rgba(8,46,71,.35),rgba(8,46,71,.15))}
+.feat .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px 56px;align-items:center}
+.feat.rev .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.feat.rev .txt{order:2}
+.num{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.num .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(79,200,204,.12);color:var(--sea)}
+.num .ic svg{width:24px;height:24px}
+.num span{font-family:var(--fd);font-weight:700;letter-spacing:.14em;color:var(--dim);font-size:15px}
+.feat h3{font-family:var(--fd);font-weight:800;font-size:clamp(30px,4.2vw,44px);line-height:1.02;margin:0 0 14px;text-wrap:balance}
+.feat p{margin:0 0 10px;color:var(--mute);font-size:18px;max-width:520px;text-wrap:pretty}
+.feat .big{font-family:var(--fd);font-weight:800;font-size:clamp(72px,10vw,120px);line-height:.85;color:var(--gold);margin:4px 0 10px}
+.phones{display:flex;justify-content:center;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;scrollbar-width:thin;scrollbar-color:var(--panel) transparent}
+.phones figure{flex:0 1 190px;min-width:0;margin:0;text-align:center;scroll-snap-align:center}
+.phones img{width:100%;height:auto;aspect-ratio:420/814;filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.phones figcaption{margin-top:8px;font-weight:600;color:var(--dim);font-size:14px}
+@media(max-width:820px){
+ .feat .wrap,.feat.rev .wrap{grid-template-columns:1fr}
+ .feat.rev .txt{order:0}
+ .phones{justify-content:flex-start;margin:0 -16px;padding-left:16px;padding-right:16px}
+ .phones{gap:12px}
+ .phones figure{flex:0 0 min(41vw,210px)}
+ .phones.n1,.phones.n2{justify-content:center}
+ .phones.n1{justify-content:center}
+}
+.priv{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--navy)}
+.priv .wrap{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.priv h2{margin:0 0 8px}
+.priv p{margin:0;color:var(--mute);font-size:18px}
+.notes{padding:48px 0 30px}
+.warn{border-left:3px solid var(--warn);background:rgba(240,161,74,.08);padding:14px 18px;border-radius:0 12px 12px 0;color:var(--text);margin:0 0 26px;font-size:16px}
+.warn b{color:var(--warn)}
+.notes h3{font-family:var(--fd);font-size:20px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin:0 0 6px}
+.notes p{margin:0;color:var(--mute);font-size:15px}
+
+.heroimg img{aspect-ratio:1920/1080}
+.feat.solo .wrap{grid-template-columns:1fr}
+.feat.solo p{max-width:760px}
+.docs{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.docs figure{margin:0;text-align:center;flex:0 1 300px}
+.docs figure.land{flex-basis:420px}
+.docs img{width:100%;height:auto;border-radius:6px;background:#fff;box-shadow:0 18px 40px -12px rgba(0,0,0,.6)}
+.docs figcaption{margin-top:10px;font-weight:600;color:var(--dim);font-size:14px}
+.plans{padding:64px 0;border-bottom:1px solid var(--line)}
+.plans h2{margin:0 0 26px}
+.plans .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.plan{background:var(--deep);border:1px solid var(--line);border-radius:18px;padding:24px 26px}
+.plan.pro{border-color:rgba(233,185,73,.55);background:linear-gradient(180deg,rgba(233,185,73,.10),rgba(233,185,73,.02)),var(--deep)}
+.plan h3{font-family:var(--fd);font-weight:800;font-size:28px;margin:0 0 12px}
+.plan.pro h3{color:var(--gold)}
+.plan ul{margin:0;padding:0;list-style:none}
+.plan li{padding:6px 0 6px 28px;position:relative;color:var(--mute)}
+.plan li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2px solid var(--sea);border-bottom:2px solid var(--sea);transform:rotate(-45deg)}
+.plan.pro li::before{border-color:var(--gold)}
+.plans .note{margin:18px 0 0;color:var(--dim)}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">
+  <a class="brand" href="de.html"><img src="img/icono_180.png" alt="" width="34" height="34"><span>LOG<b>FIX</b></span></a>
+  <div class="sp"></div>
+  <ul class="langs"><li><a href="index.html" hreflang="es" lang="es" data-lang="es">ES</a></li><li><a href="en.html" hreflang="en" lang="en" data-lang="en">EN</a></li><li><a href="de.html" hreflang="de" lang="de" data-lang="de" class=current aria-current=page>DE</a></li><li><a href="fr.html" hreflang="fr" lang="fr" data-lang="fr">FR</a></li><li><a href="it.html" hreflang="it" lang="it" data-lang="it">IT</a></li><li><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">PT</a></li></ul>
+  <nav><a href="logfix-privacidad-de.html">Datenschutz</a></nav>
+</div></div>
+
+<header class="hero">
+  <svg class="iso" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#4FC8CC" stroke-width="1"><path d="M-50 120 C 250 60, 420 200, 700 130 S 1050 40, 1260 150" opacity="0.90"/><path d="M-50 175 C 250 115, 420 255, 700 185 S 1050 95, 1260 205" opacity="0.83"/><path d="M-50 230 C 250 170, 420 310, 700 240 S 1050 150, 1260 260" opacity="0.76"/><path d="M-50 285 C 250 225, 420 365, 700 295 S 1050 205, 1260 315" opacity="0.69"/><path d="M-50 340 C 250 280, 420 420, 700 350 S 1050 260, 1260 370" opacity="0.62"/><path d="M-50 395 C 250 335, 420 475, 700 405 S 1050 315, 1260 425" opacity="0.55"/><path d="M-50 450 C 250 390, 420 530, 700 460 S 1050 370, 1260 480" opacity="0.48"/><path d="M-50 505 C 250 445, 420 585, 700 515 S 1050 425, 1260 535" opacity="0.41"/><path d="M-50 560 C 250 500, 420 640, 700 570 S 1050 480, 1260 590" opacity="0.34"/><path d="M-50 615 C 250 555, 420 695, 700 625 S 1050 535, 1260 645" opacity="0.27"/></svg>
+  <div class="wrap">
+    <div class="kicker">Logbuch und Wartung</div>
+    <h1>Dein Boot, immer auf dem neuesten Stand.</h1>
+    <p class="lead">LOGFIX erinnert dich an jede Wartung und jedes Ablaufdatum, erfasst, was dein Boot kostet, und füllt das Logbuch beim Segeln selbst aus.</p>
+    <div class="ctas">
+      <a class="btn play" href="https://play.google.com/store/apps/details?id=com.rdrp.logfix"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5Z"/></svg>Bei Google Play laden</a><span class="btn store"><img src="img/appstore.png" alt="" width="22" height="22">Bald im App Store</span>
+      <a class="btn ghost" href="#funciones">Funktionen ansehen</a>
+    </div>
+    <div class="heroimg"><img src="img/hero.webp" width="1920" height="1080" alt="LOGFIX"></div>
+  </div>
+</header>
+
+<section class="intro" id="funciones"><div class="wrap"><h2>Alles, was du für die Pflege deines Bootes brauchst</h2></div></section>
+<section class="feat"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4Z"/></svg></div><span>01</span></div><h3>Wartung nach deinem Plan</h3><p>Ein Startplan in zwei Minuten: 18 Kategorien mit ihren üblichen Elementen und Aufgaben, vom Motoröl bis zum Impeller, Rigg oder der Rettungsinsel. Alles anpassbar: eigene Kategorien, Felder, Fotos, Schritt-für-Schritt-Anleitungen und Ersatzteile.</p></div><div class="phones n3"><figure><img src="img/es/02.webp" width="420" height="814" loading="lazy" alt="Kategorien"><figcaption>Kategorien</figcaption></figure><figure><img src="img/es/03.webp" width="420" height="814" loading="lazy" alt="Elemente"><figcaption>Elemente</figcaption></figure><figure><img src="img/es/04.webp" width="420" height="814" loading="lazy" alt="Aufgabe und Anleitung"><figcaption>Aufgabe und Anleitung</figcaption></figure></div></div></section>
+<section class="feat rev"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></div><span>02</span></div><h3>Erinnerungen zur rechten Zeit</h3><p>Jede Aufgabe erinnert nach Motorstunden, Datum oder was zuerst kommt, in Grün, Gelb oder Rot. Dazu die Ablaufdaten von Fackeln, Feuerlöschern, Rettungsinsel, Erste Hilfe, Versicherung und Führerschein, mit täglicher Erinnerung.</p></div><div class="phones n2"><figure><img src="img/es/01.webp" width="420" height="814" loading="lazy" alt="Start"><figcaption>Start</figcaption></figure><figure><img src="img/es/05.webp" width="420" height="814" loading="lazy" alt="Ablaufdaten"><figcaption>Ablaufdaten</figcaption></figure></div></div></section>
+<section class="feat"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c2.5 0 2.5-1.5 5-1.5S9.5 6 12 6s2.5-1.5 5-1.5S19.5 6 22 6"/><path d="M4 20l5-9 4 5 3-3 4 7"/><circle cx="9" cy="11" r="1.2"/></svg></div><span>03</span></div><h3>Ein Logbuch, das sich selbst füllt</h3><p>Tippe auf Ablegen, das GPS erledigt den Rest: Track auf der Karte, Meilen, Fahrt, Positionen alle 30 Minuten und Kursänderungen. Ankern, Segel, Motor, Wachen, Wetter, Sichtungen oder Pannen mit einem Tippen.</p><p>Bei der Ankunft die Übersicht: Zeit unter Segel, unter Motor und vor Anker, und die Motorstunden automatisch addiert.</p></div><div class="phones n3"><figure><img src="img/es/06.webp" width="420" height="814" loading="lazy" alt="Unterwegs"><figcaption>Unterwegs</figcaption></figure><figure><img src="img/es/07.webp" width="420" height="814" loading="lazy" alt="Törn-Übersicht"><figcaption>Törn-Übersicht</figcaption></figure><figure><img src="img/es/08.webp" width="420" height="814" loading="lazy" alt="Törns"><figcaption>Törns</figcaption></figure></div></div></section>
+<section class="feat rev"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M7 12l3-3 2 2 4-4"/></svg></div><span>04</span></div><h3>Mit den Daten deines Bootes</h3><p>Mit LOGFIX Pro liest das Logbuch die Bordelektronik über das WLAN des Gateways: NMEA 2000, NMEA 0183 oder SignalK. Wahrer Wind, Tiefe, Fahrt durchs Wasser, Luftdruck und Temperaturen in jedem Eintrag, der Motor automatisch über die Drehzahl und die Motorstunden vom Motor selbst.</p></div><div class="phones n1"><figure><img src="img/es/09.webp" width="420" height="814" loading="lazy" alt="Bootsverbindung"><figcaption>Bootsverbindung</figcaption></figure></div></div></section>
+<section class="feat"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><span>05</span></div><h3>Was dein Boot kostet</h3><p>Jede Arbeit mit Kosten für Teile und Arbeitszeit und einem Foto der Rechnung. Die Kosten des Jahres, Monat für Monat und nach Kategorie.</p></div><div class="phones n1"><figure><img src="img/es/10.webp" width="420" height="814" loading="lazy" alt="Kosten"><figcaption>Kosten</figcaption></figure></div></div></section>
+<section class="feat rev"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8 12 3 3 8l9 5 9-5Z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg></div><span>06</span></div><h3>Ersatzteile an Bord</h3><p>Ersatzteilinventar mit Mindestmenge, nach Kategorie und Element. Was darunter fällt, landet auf der Einkaufsliste, und bei einer Aufgabe werden die verbrauchten Teile abgezogen.</p></div><div class="phones n2"><figure><img src="img/es/11.webp" width="420" height="814" loading="lazy" alt="Inventar"><figcaption>Inventar</figcaption></figure><figure><img src="img/es/12.webp" width="420" height="814" loading="lazy" alt="Einkaufsliste"><figcaption>Einkaufsliste</figcaption></figure></div></div></section>
+<section class="feat"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Z"/><path d="M14 3v6h6"/><path d="M8 14h8M8 17h5"/></svg></div><span>07</span></div><h3>PDF und GPX</h3><p>Die Wartungshistorie als PDF, für den Bootsverkauf oder den Gutachter. Jeder Törn mit den Spalten des amtlichen Logbuchs zum Übertragen und der Track als GPX für Navionics oder OpenCPN.</p></div><div class="docs"><figure class=""><img src="img/es/13.webp" width="910" height="1287" loading="lazy" alt="Historie als PDF"><figcaption>Historie als PDF</figcaption></figure><figure class="land"><img src="img/es/14.webp" width="1287" height="910" loading="lazy" alt="Logbuch als PDF"><figcaption>Logbuch als PDF</figcaption></figure></div></div></section>
+<section class="feat solo"><div class="wrap"><div class="txt"><div class="num"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg></div><span>08</span></div><h3>Dein Segellebenslauf</h3><p>Meilen, Seetage und Törns pro Jahr aller deiner Boote, für Charterfirmen, Versicherungen oder Schulen. Und eine vollständige Sicherung mit Fotos und Tracks für den Umzug auf ein anderes Handy.</p></div></div></section>
+
+<section class="plans"><div class="wrap"><h2>Kostenlos oder Pro, ohne Abo</h2><div class="grid"><div class="plan"><h3>Kostenlos</h3><ul><li>Ein Boot und ein Motor</li><li>Alle Wartungen, Erinnerungen und Ablaufdaten</li><li>Logbuch mit dem GPS des Handys</li><li>Kosten und Sicherung</li></ul></div><div class="plan pro"><h3>LOGFIX Pro · Einmalzahlung</h3><ul><li>Mehrere Boote und Motoren</li><li>Bootsdaten über NMEA 2000, 0183 oder SignalK</li><li>PDF von Wartung und Logbuch, und GPX</li><li>Ersatzteilinventar und Einkaufsliste</li></ul></div></div><p class="note">Auf Deutsch, Englisch, Spanisch, Französisch, Italienisch und Portugiesisch.</p></div></section>
+
+<section class="priv"><div class="wrap">
+  <div><h2>Deine Daten gehören dir</h2><p>Keine Konten, keine Werbung, keine Analyse. Alles bleibt auf deinem Handy.</p></div>
+  <a class="btn ghost" href="logfix-privacidad-de.html">Datenschutzerklärung lesen →</a>
+</div></section>
+
+<div class="notes"><div class="wrap">
+  <p class="warn"><b>Hinweis:</b> Die Wartungsintervalle sind Richtwerte: Halte dich immer an das Handbuch des jeweiligen Geräts. Das LOGFIX-Logbuch ersetzt kein amtliches Logbuch, wo dieses vorgeschrieben ist.</p>
+  <h3>Karten</h3>
+  <p>© OpenStreetMap-Mitwirkende · OpenFreeMap · OpenSeaMap.</p>
+</div></div>
+
+<footer><div class="wrap">
+  <span>© 2026 <a href="https://www.rdrp-studio.com/">RDRP Studio</a> · Eine App von RDRP Studio</span>
+  <a href="logfix-privacidad-de.html">Datenschutzerklärung</a>
+  <a href="https://www.rdrp-studio.com/?app=logfix#contacto">Kontakt</a>
+  <ul class="langs"><li><a href="index.html" hreflang="es" lang="es" data-lang="es">ES</a></li><li><a href="en.html" hreflang="en" lang="en" data-lang="en">EN</a></li><li><a href="de.html" hreflang="de" lang="de" data-lang="de" class=current aria-current=page>DE</a></li><li><a href="fr.html" hreflang="fr" lang="fr" data-lang="fr">FR</a></li><li><a href="it.html" hreflang="it" lang="it" data-lang="it">IT</a></li><li><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">PT</a></li></ul>
+</div></footer>
+<script>
+document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('logfix-lang',a.dataset.lang)}catch(e){}})});
+</script>
+</body>
+</html>
