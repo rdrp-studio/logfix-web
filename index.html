@@ -129,14 +129,14 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(32px,5vw,48px);line-hei
 .plan li::before{content:"";position:absolute;left:4px;top:13px;width:12px;height:7px;border-left:2px solid var(--sea);border-bottom:2px solid var(--sea);transform:rotate(-45deg)}
 .plan.pro li::before{border-color:var(--gold)}
 .plans .note{margin:18px 0 0;color:var(--dim)}
-</style>
+.lang{position:relative}.lang-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;color:var(--mute);font-weight:600;font-size:14px;border:1px solid var(--line)}.lang-btn:hover{color:var(--text)}.lang .flag{display:inline-flex;border-radius:3px;overflow:hidden;line-height:0}.lang-menu{position:absolute;top:calc(100% + 8px);right:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:6px;min-width:180px;box-shadow:0 20px 40px rgba(0,0,0,.5);z-index:35}.lang-menu a{display:flex;align-items:center;gap:11px;padding:9px 11px;border-radius:8px;font-size:14.5px;color:var(--text);text-decoration:none}.lang-menu a:hover,.lang-menu a[aria-current]{background:rgba(233,185,73,.14)}@media(max-width:560px){.lang-btn .lname{display:none}.top nav{display:none}}</style>
 </head>
 <body>
 <div class="top"><div class="wrap">
   <a class="brand" href="index.html"><img src="img/icono_180.png" alt="" width="34" height="34"><span>LOG<b>FIX</b></span></a>
   <div class="sp"></div>
-  <ul class="langs"><li><a href="index.html" hreflang="es" lang="es" data-lang="es" class=current aria-current=page>ES</a></li><li><a href="en.html" hreflang="en" lang="en" data-lang="en">EN</a></li><li><a href="de.html" hreflang="de" lang="de" data-lang="de">DE</a></li><li><a href="fr.html" hreflang="fr" lang="fr" data-lang="fr">FR</a></li><li><a href="it.html" hreflang="it" lang="it" data-lang="it">IT</a></li><li><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt">PT</a></li></ul>
   <nav><a href="logfix-privacidad-es.html">Privacidad</a></nav>
+  <div class="lang"><button class="lang-btn" id="lang-btn" type="button" aria-haspopup="true" aria-expanded="false"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span><span class="lname">Español</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><div class="lang-menu" id="lang-menu" hidden><a href="index.html" hreflang="es" lang="es" data-lang="es" aria-current="page"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#AA151B"/><rect y="5" width="30" height="10" fill="#F1BF00"/></svg></span><span>Español</span></a><a href="en.html" hreflang="en" lang="en" data-lang="en"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#00247d"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#fff" stroke-width="4"/><path d="M0,0 L30,20 M30,0 L0,20" stroke="#cf142b" stroke-width="2"/><path d="M15,0 V20 M0,10 H30" stroke="#fff" stroke-width="6"/><path d="M15,0 V20 M0,10 H30" stroke="#cf142b" stroke-width="3"/></svg></span><span>English</span></a><a href="de.html" hreflang="de" lang="de" data-lang="de"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="6.67" fill="#000"/><rect y="6.67" width="30" height="6.67" fill="#DD0000"/><rect y="13.33" width="30" height="6.67" fill="#FFCE00"/></svg></span><span>Deutsch</span></a><a href="fr.html" hreflang="fr" lang="fr" data-lang="fr"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#0055A4"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#EF4135"/></svg></span><span>Français</span></a><a href="it.html" hreflang="it" lang="it" data-lang="it"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="10" height="20" fill="#009246"/><rect x="10" width="10" height="20" fill="#fff"/><rect x="20" width="10" height="20" fill="#CE2B37"/></svg></span><span>Italiano</span></a><a href="pt.html" hreflang="pt" lang="pt" data-lang="pt"><span class="flag"><svg width="20" height="14" viewBox="0 0 30 20"><rect width="30" height="20" fill="#DA291C"/><rect width="12" height="20" fill="#046A38"/><circle cx="12" cy="10" r="4" fill="#FFCC00" stroke="#046A38" stroke-width="0.6"/></svg></span><span>Português</span></a></div></div>
 </div></div>
 
 <header class="hero">
@@ -184,6 +184,14 @@ h2{font-family:var(--fd);font-weight:800;font-size:clamp(32px,5vw,48px);line-hei
 </div></footer>
 <script>
 document.querySelectorAll('.langs a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('logfix-lang',a.dataset.lang)}catch(e){}})});
+</script>
+<script>
+(function(){var b=document.getElementById('lang-btn'),m=document.getElementById('lang-menu');if(!b||!m)return;
+function close(){m.hidden=true;b.setAttribute('aria-expanded','false');}
+b.addEventListener('click',function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden));});
+document.addEventListener('click',function(e){if(!m.hidden&&!m.contains(e.target))close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('logfix-lang',a.dataset.lang)}catch(e){}});});})();
 </script>
 </body>
 </html>
